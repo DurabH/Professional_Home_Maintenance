@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -79,11 +80,42 @@ export function Navbar() {
               Book Now
             </Button>
           </a>
-          <button className="md:hidden text-slate-900 p-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          <button 
+            className={cn("md:hidden p-2", scrolled ? "text-text-dark" : "text-white")}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              {isMenuOpen ? (
+                <path d="M18 6L6 18M6 6l12 12" />
+              ) : (
+                <>
+                  <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+                </>
+              )}
+            </svg>
           </button>
         </div>
       </div>
+      
+      {/* Mobile Menu */}
+      {isMenuOpen && (
+        <div className="md:hidden absolute top-full left-0 w-full bg-white shadow-lg border-b border-gray-100 p-4 flex flex-col gap-4">
+          <Link href="#hero" className="text-text-dark font-medium hover:text-accent-orange" onClick={() => setIsMenuOpen(false)}>Home</Link>
+          <Link href="#services" className="text-text-dark font-medium hover:text-accent-orange" onClick={() => setIsMenuOpen(false)}>Services</Link>
+          <Link href="#about" className="text-text-dark font-medium hover:text-accent-orange" onClick={() => setIsMenuOpen(false)}>About</Link>
+          <Link href="#contact" className="text-text-dark font-medium hover:text-accent-orange" onClick={() => setIsMenuOpen(false)}>Contact</Link>
+          <a
+            href={`https://wa.me/${siteConfig.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2"
+          >
+            <Button variant="primary" className="w-full">
+              Book Now
+            </Button>
+          </a>
+        </div>
+      )}
     </nav>
   );
 }
