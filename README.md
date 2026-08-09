@@ -45,27 +45,7 @@ Define these variables or styles:
 --accent-orange: #FF7A45;
 --text-dark: #334155;
 
-===========
 
-Runtime TypeError
-
-
-
-Failed to construct 'Image': Please use the 'new' operator, this DOM object constructor cannot be called as a function.
-src/components/sections/features.tsx (22:17) @ Features
-
-
-  20 |             <div className="relative">
-  21 |               <div className="w-full aspect-square rounded-3xl overflow-hidden shadow-2xl relative z-10 border bo...
-> 22 |                 <Image 
-     |                 ^
-  23 |                   src="/plogo.png" 
-  24 |                   alt="Company Logo" 
-  25 |                   width={600} 
-Call Stack
-15
-
-Show 13 ignore-listed frame(s)
 Features
 src/components/sections/features.tsx (22:17)
 Home
